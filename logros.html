@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Logros del Restaurante</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+/* SECCION LOGROS */
+#logros{
+padding:100px 20px;
+}
+
+#logros h2{
+font-size:2.5rem;
+margin-bottom:40px;
+color:#ffb703;
+}
+
+/* GRID */
+.logros-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+max-width:900px;
+margin:auto;
+}
+
+/* CARD */
+.logro{
+background:#1f2937;
+padding:30px;
+border-radius:20px;
+transition:.3s;
+}
+
+.logro:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+/* NUMEROS */
+.logro h3{
+font-size:3rem;
+color:#ffb703;
+margin:0;
+}
+
+.logro p{
+margin-top:10px;
+font-size:1rem;
+color:#ccc;
+}
+</style>
+</head>
+
+<body>
+
+<section id="logros">
+
+<h2>🏆 Logros del Restaurante</h2>
+
+<div class="logros-grid">
+
+<div class="logro">
+<h3 class="contador" data-target="25000">0</h3>
+<p>Clientes satisfechos</p>
+</div>
+
+<div class="logro">
+<h3 class="contador" data-target="180">0</h3>
+<p>Platos creados</p>
+</div>
+
+<div class="logro">
+<h3 class="contador" data-target="98">0</h3>
+<p>% Calidad</p>
+</div>
+
+<div class="logro">
+<h3 class="contador" data-target="35">0</h3>
+<p>Premios ganados</p>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+// ANIMACIÓN DE CONTADORES
+const contadores = document.querySelectorAll(".contador");
+
+contadores.forEach(contador => {
+
+const actualizar = () => {
+
+let objetivo = +contador.getAttribute("data-target");
+let actual = +contador.innerText;
+
+let incremento = objetivo / 100;
+
+if(actual < objetivo){
+contador.innerText = Math.ceil(actual + incremento);
+setTimeout(actualizar, 20);
+}else{
+contador.innerText = objetivo;
+}
+
+};
+
+actualizar();
+
+});
+
+</script>
+
+</body>
+</html>

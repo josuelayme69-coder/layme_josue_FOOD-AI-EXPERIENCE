@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOD AI EXPERIENCE</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#0b0f1a;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px;
+background:#111827;
+position:fixed;
+width:100%;
+top:0;
+z-index:100;
+}
+
+.logo span{color:#ffb703;}
+
+.links a{
+color:white;
+margin:0 10px;
+text-decoration:none;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:3rem;
+}
+
+.hero p{
+color:#ccc;
+}
+
+.btn{
+background:linear-gradient(45deg,#ffb703,#fb8500);
+padding:15px 30px;
+border-radius:30px;
+color:black;
+text-decoration:none;
+font-weight:bold;
+margin:10px;
+display:inline-block;
+}
+
+.btn-outline{
+border:2px solid #ffb703;
+padding:15px 30px;
+border-radius:30px;
+color:white;
+text-decoration:none;
+display:inline-block;
+}
+
+/* SECCIONES */
+section{
+padding:100px 20px;
+text-align:center;
+}
+
+/* MENU */
+.grid{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.card{
+background:#1f2937;
+padding:20px;
+border-radius:15px;
+width:200px;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+border:none;
+background:#ffb703;
+cursor:pointer;
+border-radius:10px;
+font-weight:bold;
+}
+
+/* IA */
+#entrada{
+padding:10px;
+width:200px;
+}
+
+/* CARRITO */
+#listaCarrito{
+list-style:none;
+padding:0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="logo">FOOD<span>AI</span></div>
+
+<div class="links">
+<a href="#menu">Menu</a>
+<a href="#ia">IA Chef</a>
+<a href="#carrito">Pedidos</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+<h1>La comida del futuro</h1>
+<p>Explora sabores creados con inteligencia artificial</p>
+
+<a href="index.html" class="btn">🍽 Explore Menu</a>
+<a href="#ia" class="btn-outline">🤖 IA Chef</a>
+
+</section>
+
+<!-- MENU -->
+<div class="card special-card">
+
+<h3>🌍 Inspiración del Mundo</h3>
+
+<p>
+Japón: paisajes de otoño llenos de colores increíbles que inspiran nuestra experiencia gastronómica.
+</p>
+
+<a href="https://kokomexico.com/es/japon-tiene-los-paisajes-mas-bellos-del-otono/"
+target="_blank"
+class="btn-link">
+Ver inspiración
+</a>
+
+</div>
+
+<h2>Menú</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Pizza Galaxy</h3>
+<p>S/35</p>
+<button class="ordenar" data-nombre="Pizza Galaxy" data-precio="35">
+Ordenar
+</button>
+</div>
+
+<div class="card">
+<h3>Cyber Burger</h3>
+<p>S/29</p>
+<button class="ordenar" data-nombre="Cyber Burger" data-precio="29">
+Ordenar
+</button>
+</div>
+
+<div class="card">
+<h3>Golden Steak</h3>
+<p>S/59</p>
+<button class="ordenar" data-nombre="Golden Steak" data-precio="59">
+Ordenar
+</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- IA -->
+<section id="ia">
+
+<h2>IA Chef 🤖</h2>
+
+<input type="text" id="entrada" placeholder="pizza, burger o carne">
+
+<button onclick="recomendar()">Preguntar</button>
+
+<p id="respuesta"></p>
+
+</section>
+
+<!-- CARRITO -->
+<section id="carrito">
+
+<h2>🛒 Tu Pedido</h2>
+
+<ul id="listaCarrito"></ul>
+
+<h3>Total: S/ <span id="total">0</span></h3>
+
+<button id="finalizar">Finalizar Pedido</button>
+
+</section>
+
+<script>
+// IA CHEF
+function recomendar(){
+
+let text =
+document.getElementById("entrada").value.toLowerCase();
+
+let respuesta =
+document.getElementById("respuesta");
+
+if(text.includes("pizza")){
+respuesta.innerHTML="🍕 Pizza Galaxy recomendada";
+}
+else if(text.includes("burger")){
+respuesta.innerHTML="🍔 Cyber Burger recomendada";
+}
+else if(text.includes("carne")){
+respuesta.innerHTML="🥩 Golden Steak recomendada";
+}
+else{
+respuesta.innerHTML="🤖 Prueba: pizza, burger o carne";
+}
+
+}
+
+// CARRITO
+let total = 0;
+
+document.querySelectorAll(".ordenar").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+let nombre = btn.dataset.nombre;
+let precio = Number(btn.dataset.precio);
+
+let li = document.createElement("li");
+li.textContent = `${nombre} - S/ ${precio}`;
+
+document.getElementById("listaCarrito").appendChild(li);
+
+total += precio;
+document.getElementById("total").textContent = total;
+
+});
+
+});
+
+// FINALIZAR
+document.getElementById("finalizar").addEventListener("click",()=>{
+
+if(total === 0){
+alert("Carrito vacío");
+return;
+}
+
+alert("Pedido realizado! Total: S/ " + total);
+
+document.getElementById("listaCarrito").innerHTML = "";
+document.getElementById("total").textContent = "0";
+total = 0;
+
+});
+</script>
+
+</body>
+</html>
